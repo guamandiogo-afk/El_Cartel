@@ -1,8 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# El_Cartel
+sistema web de mi barberia
+
+Proyecto [Next.js](https://nextjs.org) (App Router) con [Supabase](https://supabase.com) como backend (Auth + Postgres).
 
 ## Getting Started
 
-First, run the development server:
+Necesitas un archivo `.env` local (no versionado) con:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+Luego, corre el servidor de desarrollo:
 
 ```bash
 npm run dev
