@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-black: var(--bg-black);
+  --color-brand-plomo: var(--bg-plomo);
+  --color-brand-plomo-light: var(--bg-plomo-light);
+  --color-brand-white: var(--text-color);
+  
+  --color-background: var(--bg-black);
+  --color-foreground: var(--text-color);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --bg-black: #0c0c0c;
+  --bg-plomo: #161616;
+  --bg-plomo-light: #252525;
+  --text-color: #f1f1f1;
+  
+  --background: var(--bg-black);
+  --foreground: var(--text-color);
+  --logo-text: #ffffff;
+}
+
+.light-theme {
+  --bg-black: #ffffff;
+  --bg-plomo: #f8fafc;
+  --bg-plomo-light: #e2e8f0;
+  --text-color: #0f172a;
+  
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --logo-text: #000000;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: sans-serif;
+  overflow: hidden; /* Prevent full body scroll, sidebar and main will handle it */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Reglas de accesibilidad y contraste para el modo claro */
+.light-theme {
+  /* Forzar que las clases de texto blanco con opacidad o base se lean correctamente en fondo blanco */
+  .text-brand-white, 
+  .text-white {
+    color: #0f172a !important;
+  }
+  
+  .text-brand-white\/80 { color: #1e293b !important; }
+  .text-brand-white\/60 { color: #475569 !important; }
+  .text-brand-white\/50 { color: #64748b !important; }
+  .text-brand-white\/40 { color: #64748b !important; }
+  .text-brand-white\/30 { color: #475569 !important; font-weight: 700 !important; }
+  .text-brand-white\/20 { color: #94a3b8 !important; }
+  .text-brand-white\/25 { color: #94a3b8 !important; }
+  .text-brand-white\/10 { color: #cbd5e1 !important; }
+
+  /* Corregir bordes en modo claro */
+  .border-brand-plomo-light,
+  .border-brand-plomo-light\/20,
+  .border-brand-plomo-light\/25,
+  .border-brand-plomo-light\/30,
+  .border-brand-plomo-light\/35,
+  .border-brand-plomo-light\/45,
+  .border-brand-plomo-light\/65 {
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Corregir fondos oscuros translúcidos a claros translúcidos */
+  .bg-brand-black\/40,
+  .bg-brand-black\/60,
+  .bg-brand-black\/30,
+  .bg-brand-black\/50,
+  .bg-brand-black\/25 {
+    background-color: rgba(15, 23, 42, 0.05) !important;
+  }
+
+  /* Evitar fondos transparentes e invisibles en contenedores principales */
+  .bg-brand-plomo {
+    background-color: #f1f5f9 !important; /* Gris claro en vez de oscuro */
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  /* Asegurar que las sombras y textos en las tarjetas resalten correctamente */
+  .shadow-xl, .shadow-md {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+  }
+
+  /* Navegación lateral activa y hover en Modo Claro */
+  nav a, aside a {
+    font-weight: 700 !important; /* Poner todas las letras en negrita para mejor lectura */
+  }
+
+  /* Evitar que al pasar el puntero se pierda la letra */
+  .hover\:text-white:hover {
+    color: #000000 !important; /* Texto negro en hover */
+  }
+
+  .hover\:bg-brand-black\/25:hover {
+    background-color: rgba(15, 23, 42, 0.08) !important; /* Fondo gris en hover */
+  }
+
+  /* Enlaces activos (fondos rojos translúcidos con texto blanco original) */
+  .bg-red-500\/10 {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+  }
+  
+  /* Mantener el texto del elemento activo visible y en contraste */
+  .bg-red-500\/10.text-white {
+    color: #ef4444 !important; /* Texto rojo brillante activo para que contraste con el fondo claro */
+  }
+
+  /* Mejorar visualización de los cuadros de citas del día y estados */
+  .bg-emerald-500\/10 {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+  }
+  .bg-red-500\/10 {
+    background-color: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+  }
+  .bg-blue-500\/10, .bg-blue-500\/15 {
+    background-color: rgba(59, 130, 246, 0.12) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+  }
+  .bg-purple-500\/15 {
+    background-color: rgba(168, 85, 247, 0.12) !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+  }
+
+  /* Asegurar color de textos específicos dentro de tarjetas coloreadas */
+  .text-emerald-400 { color: #059669 !important; }
+  .text-red-400, .text-red-500 { color: #dc2626 !important; }
+  .text-blue-400 { color: #2563eb !important; }
+  .text-purple-400 { color: #7c3aed !important; }
+
+  /* Corregir botón "Nueva Reserva" (bg-white text-brand-black) en Modo Claro */
+  .bg-white {
+    background-color: #0c0c0c !important; /* Volverlo negro */
+    color: #ffffff !important; /* Texto blanco */
+  }
+  .bg-white:hover {
+    background-color: #1e1e1e !important;
+  }
+  .bg-white svg {
+    color: #ffffff !important;
+  }
+
+  /* Asegurar que en el Login las etiquetas, inputs y textos no sean blancos sobre blanco */
+  input, select, textarea {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+  
+  /* Botón "Iniciar Sesión" / "Registrarse" pestañas en login */
+  .bg-brand-black\/60 {
+    background-color: #f1f5f9 !important;
+  }
+  .text-brand-white\/40 {
+    color: #64748b !important;
+  }
+  
+  /* Estilo del card de Login en Modo Claro */
+  .bg-brand-plomo\/90 {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+}
+
